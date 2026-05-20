@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김하나 | 마케팅 기획자</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+      background: #f5ede0;
+      color: #2d2d2d;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+      max-width: 480px;
+      width: 100%;
+      padding: 48px 40px;
+      text-align: center;
+    }
+
+    /* 프로필 사진 자리 */
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #e8edf5;
+      border: 3px dashed #b0bcd4;
+      margin: 0 auto 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar:hover {
+      background: #dce3f0;
+    }
+
+    .avatar-icon {
+      font-size: 36px;
+      color: #8fa3c0;
+    }
+
+    .avatar-label {
+      font-size: 11px;
+      color: #8fa3c0;
+      margin-top: 4px;
+    }
+
+    /* 이름 */
+    .name {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1a1a2e;
+      letter-spacing: -0.5px;
+    }
+
+    /* 직업 */
+    .job {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 14px;
+      background: #e8edf5;
+      color: #4a6fa5;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* 한줄 소개 */
+    .intro {
+      margin-top: 24px;
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+      font-style: italic;
+      padding: 0 8px;
+    }
+
+    .divider {
+      width: 40px;
+      height: 3px;
+      background: #4a6fa5;
+      border-radius: 2px;
+      margin: 28px auto;
+    }
+
+    /* 관심 분야 */
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #9aa5b8;
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .tag {
+      padding: 6px 16px;
+      background: #f0f4fb;
+      color: #3a5a8c;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid #d4dff0;
+      box-shadow: 0 2px 8px rgba(74, 111, 165, 0.12);
+    }
+
+    /* 링크 태그 */
+    a.tag {
+      text-decoration: none;
+      background: #4a6fa5;
+      color: #fff;
+      border-color: #4a6fa5;
+      box-shadow: 0 3px 12px rgba(74, 111, 165, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    a.tag:hover {
+      background: #3a5a8c;
+      border-color: #3a5a8c;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(74, 111, 165, 0.35);
+    }
+
+    a.tag .tag-arrow {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    /* 연락처 */
+    .contact {
+      margin-top: 32px;
+    }
+
+    .contact a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #4a6fa5;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 24px;
+      border: 1.5px solid #c5d3e8;
+      border-radius: 30px;
+      transition: all 0.2s;
+    }
+
+    .contact a:hover {
+      background: #4a6fa5;
+      color: #fff;
+      border-color: #4a6fa5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- 프로필 사진 -->
+    <div class="avatar" title="사진을 여기에 교체하세요">
+      <div class="avatar-icon">&#128100;</div>
+      <div class="avatar-label">프로필 사진</div>
+    </div>
+
+    <!-- 이름 & 직업 -->
+    <div class="name">김하나</div>
+    <span class="job">마케팅 기획자</span>
+
+    <!-- 한줄 소개 -->
+    <p class="intro">"데이터와 직감 사이에서 균형을 찾는 마케터"</p>
+
+    <div class="divider"></div>
+
+    <!-- 관심 분야 -->
+    <div class="section-title">관심 분야</div>
+    <div class="tags">
+      <span class="tag">디지털 마케팅</span>
+      <span class="tag">콘텐츠 전략</span>
+      <span class="tag">AI 활용</span>
+      <a href="landing.html" class="tag">🌿 북커넥트 랜딩페이지 <span class="tag-arrow">↗</span></a>
+      <a href="todo.html"    class="tag">📋 할 일 관리 앱 <span class="tag-arrow">↗</span></a>
+    </div>
+
+    <!-- 연락처 -->
+    <div class="contact">
+      <a href="mailto:hana@example.com">
+        &#9993; hana@example.com
+      </a>
+    </div>
+
+  </div>
+</body>
+</html>

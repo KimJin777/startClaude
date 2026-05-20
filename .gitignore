@@ -1,0 +1,8 @@
+# Claude Code 설정 및 로그
+.claude/
+logs/
+
+# OS 파일
+.DS_Store
+Thumbs.db
+desktop.ini

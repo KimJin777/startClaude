@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO 기본 -->
+  <title>북커넥트 | 매주 1권, 함께 읽는 온라인 독서모임</title>
+  <meta name="description" content="매주 1권, 온라인에서 만나는 독서모임 북커넥트. 큐레이션 도서 추천, 편안한 온라인 토론, 같은 관심사의 친구를 만나세요. 무료로 가입하세요.">
+  <meta name="keywords" content="온라인 독서모임, 독서 커뮤니티, 북클럽, 책 추천, 독서 토론, 북커넥트, 온라인 북클럽">
+  <meta name="author" content="북커넥트">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bookconnect.kr">
+
+  <!-- Open Graph (카카오·페이스북 공유) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bookconnect.kr">
+  <meta property="og:title" content="북커넥트 | 매주 1권, 함께 읽는 온라인 독서모임">
+  <meta property="og:description" content="매주 1권, 온라인에서 만나는 독서모임. 지금 무료로 가입하고 다음 모임부터 함께해요.">
+  <meta property="og:image" content="https://bookconnect.kr/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="북커넥트 | 함께 읽는 온라인 독서모임">
+  <meta name="twitter:description" content="매주 1권, 온라인에서 만나는 독서모임. 지금 무료로 가입하세요.">
+  <meta name="twitter:image" content="https://bookconnect.kr/og-image.png">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green-dark:  #2d5a27;
+      --green-main:  #4a8c3f;
+      --green-mid:   #6aab5e;
+      --green-light: #c8e6c0;
+      --green-pale:  #f0f7ee;
+      --cream:       #faf8f2;
+      --text-dark:   #1e2d1c;
+      --text-mid:    #4a5e47;
+      --text-light:  #7a907a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+    }
+
+    /* ── 네비 ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(250, 248, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--green-light);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo { font-size: 20px; font-weight: 800; color: var(--green-dark); letter-spacing: -0.5px; }
+    .logo span { color: var(--green-mid); }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-mid);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--green-main); }
+
+    .nav-cta {
+      background: var(--green-main);
+      color: #fff !important;
+      padding: 10px 22px;       /* 모바일 44px 최소 높이 충족 */
+      border-radius: 20px;
+      font-weight: 600 !important;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--green-dark) !important; }
+
+    /* ── 히어로 ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(155deg, var(--green-dark) 0%, var(--green-main) 60%, var(--green-mid) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '📚';
+      position: absolute;
+      font-size: 320px;
+      opacity: 0.06;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; max-width: 680px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: #d4f0cc;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em { font-style: normal; color: #b2edaa; }
+
+    .hero p {
+      font-size: clamp(15px, 2.2vw, 18px);
+      color: rgba(255,255,255,0.82);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    /* ── CTA 버튼 ── */
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    @keyframes wobble {
+      0%, 88%, 100% { transform: translateY(-2px); }
+      91%  { transform: translateY(-2px) rotate(-3deg); }
+      94%  { transform: translateY(-2px) rotate(3deg); }
+      97%  { transform: translateY(-2px) rotate(-2deg); }
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--green-dark);
+      padding: 16px 36px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      animation: wobble 3.5s ease-in-out 1.5s infinite;
+      transition: box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 32px rgba(0,0,0,0.22);
+      animation-play-state: paused;  /* 호버 시 흔들림 멈춤 */
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.5);
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+    /* ── 카운트다운 배너 ── */
+    .countdown-bar {
+      margin-top: 44px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 18px 24px;
+      display: inline-block;
+    }
+
+    .countdown-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .countdown-digits {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cd-unit {
+      text-align: center;
+      min-width: 56px;
+    }
+
+    .cd-num {
+      display: block;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    .cd-sep {
+      font-size: 28px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 12px;
+    }
+
+    /* ── 히어로 통계 ── */
+    .hero-stat {
+      margin-top: 40px;
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: center; }
+    .stat strong { display: block; font-size: 28px; font-weight: 900; color: #fff; }
+    .stat span { font-size: 13px; color: rgba(255,255,255,0.65); }
+
+    /* 실시간 멤버 카운터 */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #a8f0a0;
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #7de87d;
+      border-radius: 50%;
+      animation: pulse-dot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* ── 혜택 ── */
+    .benefits { background: var(--cream); padding: 96px 24px; }
+
+    .section-header { text-align: center; margin-bottom: 56px; }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--green-pale);
+      color: var(--green-main);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.5px;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .benefit-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      border: 1.5px solid var(--green-light);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .benefit-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(74,140,63,0.12); }
+
+    .benefit-icon { font-size: 48px; margin-bottom: 20px; display: block; }
+
+    .benefit-card h3 { font-size: 17px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+    .benefit-card p  { font-size: 14px; color: var(--text-light); line-height: 1.7; }
+
+    /* ── 후기 ── */
+    .reviews { background: var(--green-pale); padding: 96px 24px; }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .review-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      border-left: 4px solid var(--green-main);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    }
+
+    .review-stars { color: #f0a500; font-size: 16px; margin-bottom: 12px; }
+
+    .review-card blockquote {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 18px;
+    }
+
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+
+    .reviewer-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--green-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
+    .reviewer-name { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+    .reviewer-info { font-size: 12px; color: var(--text-light); }
+
+    /* ── 가입 폼 ── */
+    .signup {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 100%);
+      padding: 96px 24px;
+      text-align: center;
+    }
+
+    .signup h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .signup > p { color: rgba(255,255,255,0.75); font-size: 15px; margin-bottom: 40px; }
+
+    .form-wrap {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 480px;
+      margin: 0 auto;
+      backdrop-filter: blur(6px);
+    }
+
+    .form-group { margin-bottom: 16px; text-align: left; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px;       /* 44px+ 터치 높이 */
+      border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 16px;          /* iOS 줌 방지 */
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input::placeholder { color: rgba(255,255,255,0.45); }
+    .form-group input:focus { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.18); }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 8px;
+      padding: 16px;            /* 52px 터치 영역 */
+      background: #fff;
+      color: var(--green-dark);
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .form-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+
+    .form-note { margin-top: 14px; font-size: 12px; color: rgba(255,255,255,0.5); }
+
+    /* ── 푸터 ── */
+    footer { background: var(--text-dark); color: rgba(255,255,255,0.55); padding: 40px 24px; text-align: center; }
+
+    .footer-logo { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .footer-logo span { color: var(--green-mid); }
+
+    footer p { font-size: 13px; line-height: 1.8; }
+    footer a { color: var(--green-mid); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin: 24px auto;
+      max-width: 400px;
+    }
+
+    /* ── 페이드인 애니메이션 ── */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-section.visible { opacity: 1; transform: translateY(0); }
+
+    .benefit-card, .review-card {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .benefit-card.visible, .review-card.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── 토스트 알림 ── */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--green-dark);
+      color: #fff;
+      padding: 16px 32px;
+      border-radius: 40px;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      z-index: 999;
+      opacity: 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ── 모바일 반응형 ── */
+    @media (max-width: 480px) {
+      nav { padding: 12px 20px; }
+
+      .hero-btns { flex-direction: column; align-items: stretch; }
+
+      .btn-primary, .btn-secondary {
+        justify-content: center;
+        padding: 18px 24px;
+        font-size: 17px;
+      }
+
+      .countdown-digits { gap: 6px; }
+      .cd-num { font-size: 26px; }
+      .cd-unit { min-width: 46px; }
+
+      .hero-stat { gap: 24px; }
+      .stat strong { font-size: 24px; }
+
+      .form-wrap { padding: 28px 20px; }
+
+      .toast { white-space: normal; text-align: center; width: 88%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 네비게이션 -->
+  <nav>
+    <div class="logo">북<span>커넥트</span></div>
+    <a href="#signup" class="nav-cta">무료 가입하기</a>
+  </nav>
+
+  <!-- 히어로 섹션 -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">📖 온라인 독서모임 · 매주 진행</div>
+      <h1>함께 읽으면<br><em>더 즐거워요</em></h1>
+      <p>매주 1권, 온라인에서 만나는 독서모임 북커넥트<br>책이 더 깊어지는 경험을 지금 시작하세요.</p>
+
+      <div class="hero-btns">
+        <a href="#signup" class="btn-primary">지금 가입하기 →</a>
+        <a href="#benefits" class="btn-secondary">더 알아보기</a>
+      </div>
+
+      <!-- 카운트다운 타이머 -->
+      <div class="countdown-bar">
+        <div class="countdown-label">⏰ 다음 모임 마감까지</div>
+        <div class="countdown-digits">
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-days">00</span>
+            <span class="cd-label">일</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-hours">00</span>
+            <span class="cd-label">시간</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-mins">00</span>
+            <span class="cd-label">분</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-secs">00</span>
+            <span class="cd-label">초</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 통계 -->
+      <div class="hero-stat">
+        <div class="stat">
+          <strong id="member-count">0</strong>
+          <div class="live-badge"><span class="live-dot"></span>실시간 멤버</div>
+        </div>
+        <div class="stat"><strong>52권</strong><span>연간 독서량</span></div>
+        <div class="stat"><strong>4.9★</strong><span>멤버 만족도</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 혜택 섹션 -->
+  <section class="benefits fade-section" id="benefits">
+    <div class="section-header">
+      <div class="section-tag">Why BookConnect</div>
+      <h2>북커넥트와 함께하면 달라져요</h2>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <span class="benefit-icon">📚</span>
+        <h3>매주 큐레이션된 도서 추천</h3>
+        <p>장르·주제별 전문 에디터가 엄선한 책을 매주 추천해드립니다. 고민 없이 좋은 책만 읽으세요.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">💬</span>
+        <h3>편안한 온라인 독서 토론</h3>
+        <p>부담 없는 화상 토론으로 책을 더 깊이 이해하고, 다양한 시각을 나눌 수 있어요.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🤝</span>
+        <h3>같은 관심사의 친구 만들기</h3>
+        <p>책을 사랑하는 사람들과 연결되세요. 독서가 취미에서 인연으로 이어집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 후기 섹션 -->
+  <section class="reviews fade-section" id="reviews">
+    <div class="section-header">
+      <div class="section-tag">멤버 후기</div>
+      <h2>함께 읽은 분들의 이야기</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>"혼자 읽을 때는 그냥 지나쳤던 문장이 토론하면서 완전히 다르게 보였어요. 생각의 폭이 넓어지는 느낌!"</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-avatar">🙋</div>
+          <div>
+            <div class="reviewer-name">이수민</div>
+            <div class="reviewer-info">직장인 · 6개월째 멤버</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>"바쁜 일상에서도 매주 1권 읽을 수 있게 됐어요. 모임 덕분에 독서 습관이 완전히 자리잡았습니다."</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👨</div>
+          <div>
+            <div class="reviewer-name">박지호</div>
+            <div class="reviewer-info">프리랜서 · 1년째 멤버</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>"온라인인데도 정말 친근하고 따뜻해요. 같은 책을 읽은 사람들과 나누는 대화가 이렇게 설레는 줄 몰랐어요."</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👩</div>
+          <div>
+            <div class="reviewer-name">최예진</div>
+            <div class="reviewer-info">대학원생 · 8개월째 멤버</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 가입 폼 -->
+  <section class="signup fade-section" id="signup">
+    <h2>지금 바로 시작하세요</h2>
+    <p>무료로 가입하고 다음 모임부터 함께해요 🌿</p>
+    <div class="form-wrap">
+      <form id="join-form">
+        <div class="form-group">
+          <label for="name">이름</label>
+          <input type="text" id="name" placeholder="홍길동" required>
+        </div>
+        <div class="form-group">
+          <label for="email">이메일</label>
+          <input type="email" id="email" placeholder="example@email.com" required>
+        </div>
+        <button type="submit" class="form-submit">무료 가입하기 →</button>
+      </form>
+      <p class="form-note">스팸 메일은 절대 보내지 않아요. 언제든 탈퇴 가능합니다.</p>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="footer-logo">북<span>커넥트</span></div>
+    <p>매주 1권, 함께 읽는 온라인 독서모임</p>
+    <hr class="footer-divider">
+    <p>
+      문의: <a href="mailto:hello@bookconnect.kr">hello@bookconnect.kr</a><br>
+      인스타그램: <a href="#">@bookconnect.kr</a><br>
+      &copy; 2026 북커넥트. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- 토스트 알림 -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ── 1. 부드러운 스크롤 ── */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+
+    /* ── 2. 가입 폼 제출 → 토스트 ── */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 4000);
+    }
+
+    document.getElementById('join-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      showToast(`🎉 가입 감사합니다, ${name}님! 확인 메일을 보내드렸어요.`);
+      this.reset();
+    });
+
+    /* ── 3. 스크롤 페이드인 ── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-section').forEach(el => observer.observe(el));
+    document.querySelectorAll('.benefit-card, .review-card').forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 3) * 0.12}s`;
+      observer.observe(el);
+    });
+
+    /* ── 4. 카운트다운 타이머 (매주 일요일 23:59 마감) ── */
+    function getNextDeadline() {
+      const now = new Date();
+      const d = new Date(now);
+      const day = d.getDay();               // 0=일
+      const daysUntilSun = day === 0 ? 7 : 7 - day;
+      d.setDate(d.getDate() + daysUntilSun);
+      d.setHours(23, 59, 59, 0);
+      return d;
+    }
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function updateCountdown() {
+      const now = new Date();
+      let diff = Math.max(0, getNextDeadline() - now);
+
+      const days  = Math.floor(diff / 86400000); diff -= days  * 86400000;
+      const hours = Math.floor(diff /  3600000); diff -= hours *  3600000;
+      const mins  = Math.floor(diff /    60000); diff -= mins  *    60000;
+      const secs  = Math.floor(diff /     1000);
+
+      document.getElementById('cd-days').textContent  = pad(days);
+      document.getElementById('cd-hours').textContent = pad(hours);
+      document.getElementById('cd-mins').textContent  = pad(mins);
+      document.getElementById('cd-secs').textContent  = pad(secs);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ── 5. 실시간 멤버 카운터 (카운트업 → 이후 랜덤 증가) ── */
+    const TARGET = 1243;
+
+    function animateCount(el, from, to, duration) {
+      const start = performance.now();
+      function step(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - p, 3);           // ease-out cubic
+        el.textContent = Math.round(from + (to - from) * ease).toLocaleString('ko-KR');
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    const memberEl = document.getElementById('member-count');
+    animateCount(memberEl, 0, TARGET, 2000);
+
+    // 페이지를 열고 있는 동안 가끔 1명씩 늘어나는 효과
+    let current = TARGET;
+    setInterval(() => {
+      if (Math.random() < 0.3) {
+        current++;
+        animateCount(memberEl, current - 1, current, 600);
+      }
+    }, 8000);
+  </script>
+
+</body>
+</html>
