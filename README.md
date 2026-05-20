@@ -52,6 +52,8 @@ startClaude/
 | `landing.html` | 북커넥트 독서모임 랜딩페이지 | 카운트다운 타이머, 실시간 멤버 카운터, 가입 폼, SEO 메타태그 |
 | `todo.html` | 할 일 관리 앱 | 중요도 색상 구분, 날짜 표시, localStorage 저장 |
 
+https://hanahome.netlify.app/ 에서 확인할 수 있습니다.
+
 ### 4. 배포 & 버전 관리
 - Netlify 드래그앤드롭 배포 방법 학습
 - GitHub 저장소 연결 및 `git push` 실습
